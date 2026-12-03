@@ -1,11 +1,21 @@
-﻿namespace LabOTP_24.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace LabOTP_24.Entities;
 
 public class Guest
 {
-    public int Id { get; private set; }
-    public string FullName { get; private set; } = string.Empty;
-    public string Passport { get; private set; } = string.Empty;
-    public bool IsRegular { get; private set; }
+    [Key]
+    public int Id { get; internal set; }
+    [Required]
+    [Column(TypeName = "varchar(200)")]
+    public string FullName { get; internal set; } = string.Empty;
+    [Required]
+    [Column(TypeName = "varchar(50)")]
+    public string Passport { get; internal set; } = string.Empty;
+    public bool IsRegular { get; internal set; }
+
+    protected Guest() { }
 
     public static Guest CreateEntity(int id, string fullName, string passport, bool isRegular)
     {

@@ -1,11 +1,20 @@
-﻿namespace LabOTP_24.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace LabOTP_24.Entities;
 
 public class RoomCategory
 {
-    public int Id { get; private set; }
-    public string Name { get; private set; } = string.Empty;
-    public int Capacity { get; private set; }
-    public decimal BasePrice { get; private set; }
+    [Key]
+    public int Id { get; internal set; }
+    [Required]
+    [Column(TypeName = "varchar(100)")]
+    public string Name { get; internal set; } = string.Empty;
+    public int Capacity { get; internal set; }
+    [Column(TypeName = "numeric(10,2)")]
+    public decimal BasePrice { get; internal set; }
+
+    protected RoomCategory() { }
 
     public static RoomCategory CreateEntity(int id, string name, int capacity, decimal basePrice)
     {

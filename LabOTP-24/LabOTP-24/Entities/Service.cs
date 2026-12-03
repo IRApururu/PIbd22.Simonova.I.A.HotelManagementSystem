@@ -1,11 +1,20 @@
-﻿namespace LabOTP_24.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace LabOTP_24.Entities;
 
 public class Service
 {
-    public int Id { get; private set; }
-    public string Name { get; private set; } = string.Empty;
-    public decimal Price { get; private set; }
-    public int Type { get; private set; }
+    [Key]
+    public int Id { get; internal set; }
+    [Required]
+    [Column(TypeName = "varchar(100)")]
+    public string Name { get; internal set; } = string.Empty;
+    [Column(TypeName = "numeric(10,2)")]
+    public decimal Price { get; internal set; }
+    public int Type { get; internal set; }
+
+    protected Service() { }
 
     public static Service CreateEntity(int id, string name, decimal price, int type)
     {
