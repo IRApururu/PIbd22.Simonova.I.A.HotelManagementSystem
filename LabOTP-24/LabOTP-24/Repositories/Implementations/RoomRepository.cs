@@ -1,14 +1,47 @@
-﻿using System.Collections.Generic;
+﻿using LabOTP_24.Data;
 using LabOTP_24.Entities;
 using LabOTP_24.Repositories.Interfaces;
+using System.Collections.Generic;
+using Serilog;
 
 namespace LabOTP_24.Repositories.Implementations;
 
 internal class RoomRepository : IRoomRepository
 {
-    public IEnumerable<Room> ReadAll() => new List<Room>();
-    public Room ReadById(int id) => Room.CreateEntity(id, "101", 0, 1);
-    public void Create(Room room) { }
-    public void Update(Room room) { }
-    public void Delete(int id) { }
+    private readonly DataContext _context;
+    private readonly ILogger _logger;
+
+    public RoomRepository(DataContext context, ILogger logger)
+    {
+        _context = context;
+        _logger = logger;
+    }
+
+    public IEnumerable<Room> ReadAll() => _context.Rooms.ToList();
+    public Room ReadById(int id) => _context.Rooms.Find(id);
+
+    public void Create(Room room)
+    {
+        _logger.Information("Добавление номера: {RoomNumber}", room.RoomNumber);
+        _context.Rooms.Add(room);
+        _context.SaveChanges();
+    }
+
+    public void Update(Room room)
+    {
+        _logger.Information("Обновление номера ID: {Id}", room.Id);
+        _context.Rooms.Update(room);
+        _context.SaveChanges();
+    }
+
+    public void Delete(int id)
+    {
+        _logger.Information("Удаление номера ID: {Id}", id);
+        var room = _context.Rooms.Find(id);
+        if (room != null)
+        {
+            _context.Rooms.Remove(room);
+            _context.SaveChanges();
+        }
+    }
 }
