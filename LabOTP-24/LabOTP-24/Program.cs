@@ -1,17 +1,65 @@
+using System;
+using System.Windows.Forms;
+using LabOTP_24.Forms;
+using LabOTP_24.Repositories.Implementations;
+using LabOTP_24.Repositories.Interfaces;
+using Unity;
+
 namespace LabOTP_24
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            var container = CreateContainer();
+
+            Application.Run(container.Resolve<MainForm>());
+        }
+
+        private static IUnityContainer CreateContainer()
+        {
+            var container = new UnityContainer();
+
+            container.RegisterType<IGuestRepository, GuestRepository>();
+            container.RegisterType<IRoomRepository, RoomRepository>();
+            container.RegisterType<IRoomCategoryRepository, RoomCategoryRepository>();
+            container.RegisterType<IServiceRepository, ServiceRepository>();
+            container.RegisterType<IStayRepository, StayRepository>();
+            container.RegisterType<IServiceProvisionRepository, ServiceProvisionRepository>();
+
+            container.RegisterType<IBookingRepository, BookingRepository>();
+            container.RegisterType<IPaymentRepository, PaymentRepository>();
+
+            // Формы
+            container.RegisterType<MainForm>();
+
+            container.RegisterType<FormGuestsList>();
+            container.RegisterType<FormGuestEdit>();
+
+            container.RegisterType<FormRoomsList>();
+            container.RegisterType<FormRoomEdit>();
+
+            container.RegisterType<FormRoomCategoriesList>();
+            container.RegisterType<FormRoomCategoryEdit>();
+
+            container.RegisterType<FormServicesList>();
+            container.RegisterType<FormServiceEdit>();
+
+            container.RegisterType<FormStaysList>();
+            container.RegisterType<FormStayAdd>();
+
+            container.RegisterType<FormServiceProvisionsList>();
+            container.RegisterType<FormServiceProvisionAdd>();
+
+            container.RegisterType<FormBookingsList>();
+            container.RegisterType<FormBookingAdd>();
+            container.RegisterType<FormPaymentsList>();
+            container.RegisterType<FormPaymentAdd>();
+
+            return container;
         }
     }
 }
