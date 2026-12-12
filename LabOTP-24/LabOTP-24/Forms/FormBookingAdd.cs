@@ -22,12 +22,18 @@ namespace LabOTP_24.Forms
                 MessageBox.Show("Введите корректные ID!"); return;
             }
 
-            _repository.Create(Booking.CreateOperation(0, guestId, roomId, DateTime.Now.AddDays(1), DateTime.Now.AddDays(5), 0));
-
-            MessageBox.Show("Бронирование успешно создано!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            try
+            {
+                _repository.Create(Booking.CreateOperation(0, guestId, roomId, DateTime.UtcNow.AddDays(1), DateTime.UtcNow.AddDays(5), 0));
+                MessageBox.Show("Бронирование успешно создано!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Ошибка сохранения!",
+                                "Ошибка базы данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
     }

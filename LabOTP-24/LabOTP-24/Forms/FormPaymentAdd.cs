@@ -22,12 +22,18 @@ namespace LabOTP_24.Forms
                 MessageBox.Show("Введите корректные данные!"); return;
             }
 
-            _repository.Create(Payment.CreateOperation(0, stayId, amount, DateTime.Now));
-
-            MessageBox.Show("Оплата успешно проведена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            try
+            {
+                _repository.Create(Payment.CreateOperation(0, stayId, amount, DateTime.UtcNow));
+                MessageBox.Show("Оплата успешно проведена!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Ошибка сохранения!",
+                                "Ошибка базы данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

@@ -1,9 +1,12 @@
-using System;
-using System.Windows.Forms;
+using LabOTP_24.Data;
 using LabOTP_24.Forms;
 using LabOTP_24.Repositories.Implementations;
 using LabOTP_24.Repositories.Interfaces;
+using Serilog;
+using System;
+using System.Windows.Forms;
 using Unity;
+using Unity.Injection;
 
 namespace LabOTP_24
 {
@@ -12,6 +15,10 @@ namespace LabOTP_24
         [STAThread]
         static void Main()
         {
+            Log.Logger = new LoggerConfiguration()
+                .WriteTo.File("Logs/log.txt", rollingInterval: RollingInterval.Day)
+                .CreateLogger();
+
             ApplicationConfiguration.Initialize();
 
             var container = CreateContainer();
@@ -22,6 +29,11 @@ namespace LabOTP_24
         private static IUnityContainer CreateContainer()
         {
             var container = new UnityContainer();
+
+            string connString = "Host=localhost;Port=5432;Database=hotel_db;Username=postgres;Password=12345";
+
+            container.RegisterType<DataContext>(new InjectionConstructor(connString));
+            container.RegisterInstance<ILogger>(Log.Logger);
 
             container.RegisterType<IGuestRepository, GuestRepository>();
             container.RegisterType<IRoomRepository, RoomRepository>();

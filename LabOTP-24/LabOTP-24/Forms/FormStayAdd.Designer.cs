@@ -17,40 +17,91 @@
 
         private void InitializeComponent()
         {
-            this.lblGuestId = new System.Windows.Forms.Label();
-            this.txtGuestId = new System.Windows.Forms.TextBox();
-            this.lblRoomId = new System.Windows.Forms.Label();
-            this.txtRoomId = new System.Windows.Forms.TextBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.SuspendLayout();
-
-            this.lblGuestId.AutoSize = true;
-            this.lblGuestId.Location = new System.Drawing.Point(20, 20);
-            this.lblGuestId.Text = "ID Гостя:";
-
-            this.txtGuestId.Location = new System.Drawing.Point(20, 40);
-            this.txtGuestId.Size = new System.Drawing.Size(200, 22);
-
-            this.lblRoomId.AutoSize = true;
-            this.lblRoomId.Location = new System.Drawing.Point(20, 70);
-            this.lblRoomId.Text = "ID Номера:";
-
-            this.txtRoomId.Location = new System.Drawing.Point(20, 90);
-            this.txtRoomId.Size = new System.Drawing.Size(200, 22);
-
-            this.btnSave.Location = new System.Drawing.Point(20, 130);
-            this.btnSave.Size = new System.Drawing.Size(120, 35);
-            this.btnSave.Text = "Заселить";
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-
-            this.ClientSize = new System.Drawing.Size(260, 200);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.txtRoomId);
-            this.Controls.Add(this.lblRoomId);
-            this.Controls.Add(this.txtGuestId);
-            this.Controls.Add(this.lblGuestId);
-            this.Text = "Оформление проживания";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            lblGuestId = new Label();
+            txtGuestId = new TextBox();
+            lblRoomId = new Label();
+            txtRoomId = new TextBox();
+            btnSave = new Button();
+            cmbBooking = new ComboBox();
+            label1 = new Label();
+            SuspendLayout();
+            // 
+            // lblGuestId
+            // 
+            lblGuestId.AutoSize = true;
+            lblGuestId.Location = new Point(20, 20);
+            lblGuestId.Name = "lblGuestId";
+            lblGuestId.Size = new Size(68, 20);
+            lblGuestId.TabIndex = 4;
+            lblGuestId.Text = "ID Гостя:";
+            // 
+            // txtGuestId
+            // 
+            txtGuestId.Location = new Point(20, 40);
+            txtGuestId.Name = "txtGuestId";
+            txtGuestId.Size = new Size(200, 27);
+            txtGuestId.TabIndex = 3;
+            // 
+            // lblRoomId
+            // 
+            lblRoomId.AutoSize = true;
+            lblRoomId.Location = new Point(20, 70);
+            lblRoomId.Name = "lblRoomId";
+            lblRoomId.Size = new Size(87, 20);
+            lblRoomId.TabIndex = 2;
+            lblRoomId.Text = "ID Номера:";
+            // 
+            // txtRoomId
+            // 
+            txtRoomId.Location = new Point(20, 90);
+            txtRoomId.Name = "txtRoomId";
+            txtRoomId.Size = new Size(200, 27);
+            txtRoomId.TabIndex = 1;
+            // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(12, 185);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(120, 35);
+            btnSave.TabIndex = 0;
+            btnSave.Text = "Заселить";
+            btnSave.Click += btnSave_Click;
+            // 
+            // cmbBooking
+            // 
+            cmbBooking.FormattingEnabled = true;
+            cmbBooking.Location = new Point(20, 143);
+            cmbBooking.Name = "cmbBooking";
+            cmbBooking.Size = new Size(200, 28);
+            cmbBooking.TabIndex = 5;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(20, 120);
+            label1.Name = "label1";
+            label1.Size = new Size(56, 20);
+            label1.TabIndex = 6;
+            label1.Text = "Бронь:";
+            // 
+            // FormStayAdd
+            // 
+            ClientSize = new Size(260, 232);
+            Controls.Add(label1);
+            Controls.Add(cmbBooking);
+            Controls.Add(btnSave);
+            Controls.Add(txtRoomId);
+            Controls.Add(lblRoomId);
+            Controls.Add(txtGuestId);
+            Controls.Add(lblGuestId);
+            Name = "FormStayAdd";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Оформление проживания";
+            ResumeLayout(false);
+            PerformLayout();
         }
+
+        private ComboBox cmbBooking;
+        private Label label1;
     }
 }

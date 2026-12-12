@@ -37,7 +37,29 @@ namespace LabOTP_24.Forms
             }
         }
 
-        private void btnEdit_Click(object sender, EventArgs e) => MessageBox.Show("В разработке");
-        private void btnDelete_Click(object sender, EventArgs e) => MessageBox.Show("В разработке");
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewRooms.CurrentRow == null) return;
+            int id = Convert.ToInt32(dataGridViewRooms.CurrentRow.Cells["Id"].Value);
+            var room = _repository.ReadById(id);
+
+            if (room != null)
+            {
+                var categoryRepo = _container.Resolve<IRoomCategoryRepository>();
+                var editForm = new FormRoomEdit(_repository, categoryRepo, room);
+                if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+            }
+        }
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewRooms.CurrentRow == null) return;
+            int id = Convert.ToInt32(dataGridViewRooms.CurrentRow.Cells["Id"].Value);
+
+            if (MessageBox.Show("Удалить этот номер?", "Вопрос", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                _repository.Delete(id);
+                LoadData();
+            }
+        }
     }
 }
