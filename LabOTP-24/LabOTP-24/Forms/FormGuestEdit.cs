@@ -8,11 +8,20 @@ namespace LabOTP_24.Forms
     public partial class FormGuestEdit : Form
     {
         private readonly IGuestRepository _repository;
+        private int? _editId = null;
 
         public FormGuestEdit(IGuestRepository repository)
         {
             InitializeComponent();
             _repository = repository;
+        }
+
+        public FormGuestEdit(IGuestRepository repository, Guest guest) : this(repository)
+        {
+            _editId = guest.Id;
+            txtFullName.Text = guest.FullName;
+            txtPassport.Text = guest.Passport;
+            chkIsRegular.Checked = guest.IsRegular;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -29,19 +38,28 @@ namespace LabOTP_24.Forms
                 return;
             }
 
-            var newGuest = Guest.CreateEntity(
-                0,
-                txtFullName.Text,
-                txtPassport.Text,
-                chkIsRegular.Checked
-            );
+            try
+            {
+                if (_editId.HasValue)
+                {
+                    var updatedGuest = Guest.CreateEntity(_editId.Value, txtFullName.Text, txtPassport.Text, chkIsRegular.Checked);
+                    _repository.Update(updatedGuest);
+                    MessageBox.Show("Гость успешно обновлен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    var newGuest = Guest.CreateEntity(0, txtFullName.Text, txtPassport.Text, chkIsRegular.Checked);
+                    _repository.Create(newGuest);
+                    MessageBox.Show("Гость успешно добавлен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
 
-            _repository.Create(newGuest);
-
-            MessageBox.Show("Гость успешно добавлен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Произошла ошибка при сохранении. Возможно, вы ввели некорректные данные.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

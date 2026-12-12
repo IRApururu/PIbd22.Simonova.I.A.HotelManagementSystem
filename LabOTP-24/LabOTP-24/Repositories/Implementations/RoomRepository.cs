@@ -1,8 +1,9 @@
 ﻿using LabOTP_24.Data;
 using LabOTP_24.Entities;
 using LabOTP_24.Repositories.Interfaces;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Collections.Generic;
 
 namespace LabOTP_24.Repositories.Implementations;
 
@@ -29,7 +30,11 @@ internal class RoomRepository : IRoomRepository
 
     public void Update(Room room)
     {
-        _logger.Information("Обновление номера ID: {Id}", room.Id);
+        var existing = _context.Rooms.Find(room.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).State = EntityState.Detached;
+        }
         _context.Rooms.Update(room);
         _context.SaveChanges();
     }

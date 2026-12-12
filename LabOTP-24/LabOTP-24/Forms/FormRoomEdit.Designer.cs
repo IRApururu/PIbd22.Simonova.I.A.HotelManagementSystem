@@ -15,29 +15,71 @@
 
         private void InitializeComponent()
         {
-            this.lblRoomNumber = new System.Windows.Forms.Label();
-            this.txtRoomNumber = new System.Windows.Forms.TextBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.SuspendLayout();
-
-            this.lblRoomNumber.AutoSize = true;
-            this.lblRoomNumber.Location = new System.Drawing.Point(20, 20);
-            this.lblRoomNumber.Text = "Номер комнаты:";
-
-            this.txtRoomNumber.Location = new System.Drawing.Point(20, 40);
-            this.txtRoomNumber.Size = new System.Drawing.Size(200, 22);
-
-            this.btnSave.Location = new System.Drawing.Point(20, 80);
-            this.btnSave.Size = new System.Drawing.Size(120, 35);
-            this.btnSave.Text = "Сохранить";
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-
-            this.ClientSize = new System.Drawing.Size(260, 140);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.txtRoomNumber);
-            this.Controls.Add(this.lblRoomNumber);
-            this.Text = "Добавление номера";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            lblRoomNumber = new Label();
+            txtRoomNumber = new TextBox();
+            btnSave = new Button();
+            label1 = new Label();
+            cmbCategory = new ComboBox();
+            SuspendLayout();
+            // 
+            // lblRoomNumber
+            // 
+            lblRoomNumber.AutoSize = true;
+            lblRoomNumber.Location = new Point(20, 20);
+            lblRoomNumber.Name = "lblRoomNumber";
+            lblRoomNumber.Size = new Size(125, 20);
+            lblRoomNumber.TabIndex = 2;
+            lblRoomNumber.Text = "Номер комнаты:";
+            // 
+            // txtRoomNumber
+            // 
+            txtRoomNumber.Location = new Point(20, 40);
+            txtRoomNumber.Name = "txtRoomNumber";
+            txtRoomNumber.Size = new Size(200, 27);
+            txtRoomNumber.TabIndex = 1;
+            // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(20, 150);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(120, 35);
+            btnSave.TabIndex = 0;
+            btnSave.Text = "Сохранить";
+            btnSave.Click += btnSave_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(20, 81);
+            label1.Name = "label1";
+            label1.Size = new Size(84, 20);
+            label1.TabIndex = 3;
+            label1.Text = "Категория:";
+            // 
+            // cmbCategory
+            // 
+            cmbCategory.FormattingEnabled = true;
+            cmbCategory.Location = new Point(20, 104);
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.Size = new Size(200, 28);
+            cmbCategory.TabIndex = 4;
+            // 
+            // FormRoomEdit
+            // 
+            ClientSize = new Size(260, 201);
+            Controls.Add(cmbCategory);
+            Controls.Add(label1);
+            Controls.Add(btnSave);
+            Controls.Add(txtRoomNumber);
+            Controls.Add(lblRoomNumber);
+            Name = "FormRoomEdit";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Добавление номера";
+            ResumeLayout(false);
+            PerformLayout();
         }
+
+        private Label label1;
+        private ComboBox cmbCategory;
     }
 }

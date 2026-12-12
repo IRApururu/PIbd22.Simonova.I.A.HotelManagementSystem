@@ -1,8 +1,9 @@
 ﻿using LabOTP_24.Data;
 using LabOTP_24.Entities;
 using LabOTP_24.Repositories.Interfaces;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Collections.Generic;
 
 namespace LabOTP_24.Repositories.Implementations;
 
@@ -29,7 +30,11 @@ internal class ServiceRepository : IServiceRepository
 
     public void Update(Service service)
     {
-        _logger.Information("Обновление услуги ID: {Id}", service.Id);
+        var existing = _context.Services.Find(service.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).State = EntityState.Detached;
+        }
         _context.Services.Update(service);
         _context.SaveChanges();
     }

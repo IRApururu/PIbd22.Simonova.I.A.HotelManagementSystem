@@ -1,8 +1,9 @@
 ﻿using LabOTP_24.Data;
 using LabOTP_24.Entities;
 using LabOTP_24.Repositories.Interfaces;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Collections.Generic;
 
 
 namespace LabOTP_24.Repositories.Implementations;
@@ -30,7 +31,11 @@ internal class RoomCategoryRepository : IRoomCategoryRepository
 
     public void Update(RoomCategory category)
     {
-        _logger.Information("Обновление категории ID: {Id}", category.Id);
+        var existing = _context.RoomCategories.Find(category.Id);
+        if (existing != null)
+        {
+            _context.Entry(existing).State = EntityState.Detached;
+        }
         _context.RoomCategories.Update(category);
         _context.SaveChanges();
     }

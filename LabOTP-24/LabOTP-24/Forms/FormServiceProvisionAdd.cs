@@ -31,11 +31,18 @@ namespace LabOTP_24.Forms
                 return;
             }
 
-            _repository.Create(ServiceProvision.CreateOperation(0, quantity, stayId, serviceId));
-
-            MessageBox.Show("Услуга успешно оказана!");
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            try
+            {
+                _repository.Create(ServiceProvision.CreateOperation(0, quantity, stayId, serviceId));
+                MessageBox.Show("Услуга успешно оказана!");
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Ошибка сохранения!",
+                                "Ошибка базы данных", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

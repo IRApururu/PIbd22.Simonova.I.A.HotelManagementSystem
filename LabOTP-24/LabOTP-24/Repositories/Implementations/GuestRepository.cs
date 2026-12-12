@@ -30,8 +30,17 @@ internal class GuestRepository : IGuestRepository
     public void Update(Guest guest)
     {
         _logger.Information("Обновление гостя ID: {Id}", guest.Id);
-        _context.Guests.Update(guest);
-        _context.SaveChanges();
+
+        var existingGuest = _context.Guests.Find(guest.Id);
+
+        if (existingGuest != null)
+        {
+            existingGuest.FullName = guest.FullName;
+            existingGuest.Passport = guest.Passport;
+            existingGuest.IsRegular = guest.IsRegular;
+
+            _context.SaveChanges();
+        }
     }
 
     public void Delete(int id)

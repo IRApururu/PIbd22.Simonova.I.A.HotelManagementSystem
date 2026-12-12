@@ -27,6 +27,7 @@ internal class ServiceProvisionRepository : IServiceProvisionRepository
             _logger.Information("Оказание услуги ID: {ServiceId} для проживания ID: {StayId}", provision.ServiceId, provision.StayId);
             _context.ServiceProvisions.Add(provision);
             _context.SaveChanges();
+
             transaction.Commit();
         }
         catch (Exception ex)

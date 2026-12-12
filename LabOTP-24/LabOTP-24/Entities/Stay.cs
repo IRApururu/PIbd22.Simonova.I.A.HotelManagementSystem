@@ -11,7 +11,7 @@ public class Stay
     public DateTime CheckInDate { get; internal set; }
     public DateTime? CheckOutDate { get; internal set; }
     [ForeignKey("Booking")]
-    public int BookingId { get; internal set; }
+    public int? BookingId { get; internal set; }
     [ForeignKey("Guest")]
     public int GuestId { get; internal set; }
     [ForeignKey("Room")]
@@ -19,13 +19,14 @@ public class Stay
 
     protected Stay() { }
 
-    public static Stay CreateOperation(int id, DateTime checkInDate, DateTime? checkOutDate, int guestId, int roomId)
+    public static Stay CreateOperation(int id, DateTime checkInDate, DateTime? checkOutDate, int? bookingId, int guestId, int roomId)
     {
         return new Stay
         {
             Id = id,
             CheckInDate = checkInDate,
             CheckOutDate = checkOutDate,
+            BookingId = bookingId,
             GuestId = guestId,
             RoomId = roomId
         };
