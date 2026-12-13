@@ -60,5 +60,9 @@ namespace LabOTP_24.Forms
             var form = _container.Resolve<FormPaymentsList>();
             form.Show();
         }
+
+        private void wordToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<FormReportWord>().Show();
+        private void excelToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<FormReportExcel>().Show();
+        private void pdfToolStripMenuItem_Click(object sender, EventArgs e) => _container.Resolve<FormReportPdf>().Show();
     }
 }
