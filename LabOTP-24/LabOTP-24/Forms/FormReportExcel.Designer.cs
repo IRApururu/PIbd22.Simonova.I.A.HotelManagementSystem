@@ -20,71 +20,113 @@
 
         private void InitializeComponent()
         {
-            this.lblPath = new System.Windows.Forms.Label();
-            this.txtPath = new System.Windows.Forms.TextBox();
-            this.btnBrowse = new System.Windows.Forms.Button();
-            this.lblFrom = new System.Windows.Forms.Label();
-            this.dtpFrom = new System.Windows.Forms.DateTimePicker();
-            this.lblTo = new System.Windows.Forms.Label();
-            this.dtpTo = new System.Windows.Forms.DateTimePicker();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.SuspendLayout();
-
+            lblPath = new Label();
+            txtPath = new TextBox();
+            btnBrowse = new Button();
+            lblFrom = new Label();
+            dtpFrom = new DateTimePicker();
+            lblTo = new Label();
+            dtpTo = new DateTimePicker();
+            btnSave = new Button();
+            clbGuests = new CheckedListBox();
+            SuspendLayout();
+            // 
             // lblPath
-            this.lblPath.AutoSize = true;
-            this.lblPath.Location = new System.Drawing.Point(20, 20);
-            this.lblPath.Text = "Путь до файла:";
-
+            // 
+            lblPath.AutoSize = true;
+            lblPath.Location = new Point(20, 20);
+            lblPath.Name = "lblPath";
+            lblPath.Size = new Size(112, 20);
+            lblPath.TabIndex = 7;
+            lblPath.Text = "Путь до файла:";
+            // 
             // txtPath
-            this.txtPath.Location = new System.Drawing.Point(130, 17);
-            this.txtPath.Size = new System.Drawing.Size(250, 22);
-
+            // 
+            txtPath.Location = new Point(130, 17);
+            txtPath.Name = "txtPath";
+            txtPath.Size = new Size(250, 27);
+            txtPath.TabIndex = 6;
+            // 
             // btnBrowse
-            this.btnBrowse.Location = new System.Drawing.Point(390, 15);
-            this.btnBrowse.Size = new System.Drawing.Size(40, 25);
-            this.btnBrowse.Text = "...";
-            this.btnBrowse.Click += new System.EventHandler(this.btnBrowse_Click);
-
+            // 
+            btnBrowse.Location = new Point(390, 15);
+            btnBrowse.Name = "btnBrowse";
+            btnBrowse.Size = new Size(40, 25);
+            btnBrowse.TabIndex = 5;
+            btnBrowse.Text = "...";
+            btnBrowse.Click += btnBrowse_Click;
+            // 
             // lblFrom
-            this.lblFrom.AutoSize = true;
-            this.lblFrom.Location = new System.Drawing.Point(20, 60);
-            this.lblFrom.Text = "Дата начала:";
-
+            // 
+            lblFrom.AutoSize = true;
+            lblFrom.Location = new Point(28, 236);
+            lblFrom.Name = "lblFrom";
+            lblFrom.Size = new Size(97, 20);
+            lblFrom.TabIndex = 4;
+            lblFrom.Text = "Дата начала:";
+            // 
             // dtpFrom
-            this.dtpFrom.Location = new System.Drawing.Point(130, 57);
-            this.dtpFrom.Size = new System.Drawing.Size(200, 22);
-            this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-
+            // 
+            dtpFrom.Format = DateTimePickerFormat.Short;
+            dtpFrom.Location = new Point(138, 233);
+            dtpFrom.Name = "dtpFrom";
+            dtpFrom.Size = new Size(200, 27);
+            dtpFrom.TabIndex = 3;
+            // 
             // lblTo
-            this.lblTo.AutoSize = true;
-            this.lblTo.Location = new System.Drawing.Point(20, 100);
-            this.lblTo.Text = "Дата конца:";
-
+            // 
+            lblTo.AutoSize = true;
+            lblTo.Location = new Point(28, 276);
+            lblTo.Name = "lblTo";
+            lblTo.Size = new Size(90, 20);
+            lblTo.TabIndex = 2;
+            lblTo.Text = "Дата конца:";
+            // 
             // dtpTo
-            this.dtpTo.Location = new System.Drawing.Point(130, 97);
-            this.dtpTo.Size = new System.Drawing.Size(200, 22);
-            this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-
+            // 
+            dtpTo.Format = DateTimePickerFormat.Short;
+            dtpTo.Location = new Point(138, 273);
+            dtpTo.Name = "dtpTo";
+            dtpTo.Size = new Size(200, 27);
+            dtpTo.TabIndex = 1;
+            // 
             // btnSave
-            this.btnSave.Location = new System.Drawing.Point(150, 150);
-            this.btnSave.Size = new System.Drawing.Size(150, 40);
-            this.btnSave.Text = "Сформировать";
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-
+            // 
+            btnSave.Location = new Point(158, 336);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(150, 40);
+            btnSave.TabIndex = 0;
+            btnSave.Text = "Сформировать";
+            btnSave.Click += btnSave_Click;
+            // 
+            // clbGuests
+            // 
+            clbGuests.FormattingEnabled = true;
+            clbGuests.Location = new Point(138, 71);
+            clbGuests.Name = "clbGuests";
+            clbGuests.Size = new Size(200, 136);
+            clbGuests.TabIndex = 8;
+            // 
             // FormReportExcel
-            this.ClientSize = new System.Drawing.Size(450, 220);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.dtpTo);
-            this.Controls.Add(this.lblTo);
-            this.Controls.Add(this.dtpFrom);
-            this.Controls.Add(this.lblFrom);
-            this.Controls.Add(this.btnBrowse);
-            this.Controls.Add(this.txtPath);
-            this.Controls.Add(this.lblPath);
-            this.Text = "Отчет: Операции (Excel)";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            // 
+            ClientSize = new Size(450, 388);
+            Controls.Add(clbGuests);
+            Controls.Add(btnSave);
+            Controls.Add(dtpTo);
+            Controls.Add(lblTo);
+            Controls.Add(dtpFrom);
+            Controls.Add(lblFrom);
+            Controls.Add(btnBrowse);
+            Controls.Add(txtPath);
+            Controls.Add(lblPath);
+            Name = "FormReportExcel";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Отчет: Операции (Excel)";
+            Load += FormReportExcel_Load;
+            ResumeLayout(false);
+            PerformLayout();
         }
+
+        private CheckedListBox clbGuests;
     }
 }

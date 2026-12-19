@@ -59,6 +59,9 @@ namespace LabOTP_24.Builders
 
             _body.Append(table);
             _body.Append(new Paragraph(new Run(new Text(""))));
+
+            var width = new TableWidth { Width = "5000", Type = TableWidthUnitValues.Pct };
+            tblProp.AppendChild(width);
         }
 
         public void Dispose()

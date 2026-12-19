@@ -35,15 +35,36 @@ namespace LabOTP_24.Forms
                 return;
             }
 
+            var selectedGuestIds = new List<int>();
+            foreach (var item in clbGuests.CheckedItems)
+            {
+                var str = item.ToString();
+                var idStr = str.Split('-')[0].Trim();
+                selectedGuestIds.Add(int.Parse(idStr));
+            }
+
+            if (selectedGuestIds.Count == 0)
+            {
+                MessageBox.Show("Выберите хотя бы одного гостя!", "Внимание");
+                return;
+            }
+
             try
             {
-                _reportService.GenerateExcelReport(txtPath.Text, dtpFrom.Value, dtpTo.Value);
+                _reportService.GenerateExcelReport(txtPath.Text, dtpFrom.Value, dtpTo.Value, selectedGuestIds);
                 MessageBox.Show("Отчет Excel сохранен!", "Успех");
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Ошибка: " + ex.Message, "Ошибка");
             }
+        }
+        private void FormReportExcel_Load(object sender, EventArgs e)
+        {
+            clbGuests.Items.Clear();
+            var guests = _reportService.GetAllGuests();
+            foreach (var g in guests)
+                clbGuests.Items.Add($"{g.Id} - {g.FullName}", false);
         }
     }
 }

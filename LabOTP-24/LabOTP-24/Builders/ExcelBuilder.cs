@@ -8,7 +8,7 @@ namespace LabOTP_24.Builders
 {
     public class ExcelBuilder
     {
-        public void CreateDocument(string filePath, string headerText, List<string[]> rows, string[] headers, string totalLabel, string totalValue)
+        public void CreateDocument(string filePath, string headerText, List<string[]> rows, string[] headers, string[] totalCells)
         {
             using (SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(filePath, SpreadsheetDocumentType.Workbook))
             {
@@ -41,15 +41,13 @@ namespace LabOTP_24.Builders
                 }).ToList().ForEach(row => sheetData.Append(row));
 
                 Row totalRow = new Row();
-                totalRow.Append(new Cell() { CellValue = new CellValue(totalLabel), DataType = CellValues.String });
-                totalRow.Append(new Cell() { CellValue = new CellValue(totalValue), DataType = CellValues.String });
+                totalCells.Select(c => new Cell() { CellValue = new CellValue(c), DataType = CellValues.String })
+                          .ToList().ForEach(c => totalRow.Append(c));
                 sheetData.Append(totalRow);
 
                 Columns columns = new Columns();
                 for (int i = 1; i <= headers.Length; i++)
-                {
                     columns.Append(new Column() { Min = (uint)i, Max = (uint)i, Width = 25, CustomWidth = true });
-                }
                 worksheetPart.Worksheet.InsertAt(columns, 0);
             }
         }
