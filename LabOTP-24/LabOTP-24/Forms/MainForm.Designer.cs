@@ -15,6 +15,9 @@
         private System.Windows.Forms.ToolStripMenuItem отчетыToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem бронированиеToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem оплатаToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem wordToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem excelToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem pdfToolStripMenuItem;
 
         protected override void Dispose(bool disposing)
         {
@@ -37,6 +40,10 @@
 
             бронированиеToolStripMenuItem = new ToolStripMenuItem();
             оплатаToolStripMenuItem = new ToolStripMenuItem();
+
+            wordToolStripMenuItem = new ToolStripMenuItem();
+            excelToolStripMenuItem = new ToolStripMenuItem();
+            pdfToolStripMenuItem = new ToolStripMenuItem();
 
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -113,9 +120,32 @@
             оплатаToolStripMenuItem.Click += оплатаToolStripMenuItem_Click;
 
             // отчетыToolStripMenuItem
+            отчетыToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] {
+                wordToolStripMenuItem,
+                excelToolStripMenuItem,
+                pdfToolStripMenuItem
+            });
             отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
             отчетыToolStripMenuItem.Size = new Size(73, 24);
             отчетыToolStripMenuItem.Text = "Отчеты";
+
+            // Пункт "Word"
+            wordToolStripMenuItem.Name = "wordToolStripMenuItem";
+            wordToolStripMenuItem.Size = new Size(180, 26);
+            wordToolStripMenuItem.Text = "Справочники (Word)";
+            wordToolStripMenuItem.Click += wordToolStripMenuItem_Click;
+
+            // Пункт "Excel"
+            excelToolStripMenuItem.Name = "excelToolStripMenuItem";
+            excelToolStripMenuItem.Size = new Size(180, 26);
+            excelToolStripMenuItem.Text = "Операции (Excel)";
+            excelToolStripMenuItem.Click += excelToolStripMenuItem_Click;
+
+            // Пункт "PDF"
+            pdfToolStripMenuItem.Name = "pdfToolStripMenuItem";
+            pdfToolStripMenuItem.Size = new Size(180, 26);
+            pdfToolStripMenuItem.Text = "Диаграмма (PDF)";
+            pdfToolStripMenuItem.Click += pdfToolStripMenuItem_Click;
 
             // MainForm
             ClientSize = new Size(400, 300);
